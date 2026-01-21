@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Коллекция кнопок</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .button-section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: #3498db;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .button-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .button-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .button-title {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            min-width: 140px;
+            margin: 5px;
+        }
+        
+        .btn:active {
+            transform: scale(0.98);
+        }
+        
+        /* Стили для разных типов кнопок */
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: #2ecc71;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        .btn-warning {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background-color: #d68910;
+        }
+        
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: #3498db;
+            border: 2px solid #3498db;
+        }
+        
+        .btn-outline:hover {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .btn-rounded {
+            border-radius: 50px;
+        }
+        
+        .btn-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-large {
+            padding: 16px 32px;
+            font-size: 18px;
+        }
+        
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+        
+        .btn-shadow {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-gradient {
+            background: linear-gradient(90deg, #ff7e5f, #feb47b);
+            color: white;
+            border: none;
+        }
+        
+        .btn-gradient:hover {
+            background: linear-gradient(90deg, #feb47b, #ff7e5f);
+        }
+        
+        .btn-disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .button-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Коллекция кнопок HTML/CSS</h1>
+            <p class="subtitle">Примеры различных стилей и типов кнопок для веб-интерфейсов. Наведите курсор или нажмите на кнопки, чтобы увидеть эффекты.</p>
+        </header>
+        
+        <section class="button-section">
+            <h2 class="section-title">Основные кнопки</h2>
+            <div class="button-grid">
+                <div class="button-card">
+                    <h3 class="button-title">Основная кнопка</h3>
+                    <button class="btn btn-primary">Нажми меня</button>
+                </div>
+                
+                <div class="button-card">
+                    <h3 class="button-title">Успех</h3>
+                    <button class="btn btn-success">Действие успешно</button>
+                </div>
+                
+                <div class="button-card">
+                    <h3 class="button-title">Предупреждение</h3>
+                    <button class="btn btn-warning">Будьте осторожны</button>
+                </div>
+                
+                <div class="button-card">
+                    <h3 class="button-title">Опасность</h3>
+                    <button class="btn btn-danger">Опасное действие</button>
+                </div>
+            </div>
+        </section>
+        
+        <section class="button-section">
+            <h2 class="section-title">Стилизованные кнопки</h2>
+            <div class="button-grid">
+                <div class="button-card">
+                    <h3 class="button-title">Контурная кнопка</h3>
+                    <button class="btn btn-outline">Контурный стиль</button>
+                </div>
+                
+                <div class="button-card">
+                    <h3 class="button-title">Кнопка с иконкой</h3>
+                    <button class="btn btn-primary btn-icon">
+                        <i class="fas fa-download"></i>
+                        Скачать
+                    </button>
+                </div>
+                
+                <div class="button-card">
+                    <h3 class="button-title">Закругленная кнопка</h3>
+                    <button class="btn btn-success btn-rounded">Закругленная</button>
+                </div>
+                
+                <div class="button-card">
+                    <h3 class="button-title">Градиентная кнопка</h3>
+                    <button class="btn btn-gradient">Градиент</button>
+                </div>
+            </div>
+        </section>
+        
+        <section class="button-section">
+            <h2 class="section-title">Кнопки разных размеров</h2>
+            <div class="button-grid">
+                <div class="button-card">
+                    <h3 class="button-title">Маленькая кнопка</h3>
+                    <button class="btn btn-primary btn-small">Маленькая</button>
+                </div>
+                
+                <div class="button-card">
+                    <h3 class="button-title">Стандартная кнопка</h3>
+                    <button class="btn btn-primary">Стандартная</button>
+                </div>
+                
+                <div class="button-card">
+                    <h3 class="button-title">Большая кнопка</h3>
+                    <button class="btn btn-primary btn-large">Большая кнопка</button>
+                </div>
+                
+                <div class="button-card">
+                    <h3 class="button-title">Кнопка с тенью</h3>
+                    <button class="btn btn-primary btn-shadow">С тенью</button>
+                </div>
+            </div>
+        </section>
+        
+        <section class="button-section">
+            <h2 class="section-title">Дополнительные кнопки</h2>
+            <div class="button-grid">
+                <div class="button-card">
+                    <h3 class="button-title">Неактивная кнопка</h3>
+                    <button class="btn btn-primary btn-disabled" disabled>Неактивна</button>
+                </div>
+                
+                <div class="button-card">
+                    <h3 class="button-title">Кнопка-ссылка</h3>
+                    <a href="#" class="btn btn-outline">Это ссылка</a>
+                </div>
+                
+                <div class="button-card">
+                    <h3 class="button-title">Кнопка с иконками</h3>
+                    <button class="btn btn-warning btn-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Внимание
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+                
+                <div class="button-card">
+                    <h3 class="button-title">Кнопка с загрузкой</h3>
+                    <button class="btn btn-primary btn-icon">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        Загрузка...
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>Создано с использованием HTML, CSS и Font Awesome иконок</p>
+            <p>Наведите курсор или нажмите на кнопки, чтобы увидеть эффекты</p>
+        </footer>
+    </div>
+
+    <script>
+        // Добавляем функциональность кнопкам
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.btn:not(.btn-disabled)');
+            
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    // Для неактивных кнопок отменяем действие
+                    if (this.classList.contains('btn-disabled')) {
+                        e.preventDefault();
+                        return;
+                    }
+                    
+                    // Создаем эффект пульсации при нажатии
+                    const pulse = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    pulse.style.cssText = `
+                        position: absolute;
+                        width: ${size}px;
+                        height: ${size}px;
+                        border-radius: 50%;
+                        background: rgba(255, 255, 255, 0.5);
+                        transform: translate(${x}px, ${y}px) scale(0);
+                        animation: pulse 0.5s ease-out;
+                        pointer-events: none;
+                    `;
+                    
+                    this.style.position = 'relative';
+                    this.style.overflow = 'hidden';
+                    this.appendChild(pulse);
+                    
+                    // Удаляем элемент после анимации
+                    setTimeout(() => {
+                        pulse.remove();
+                    }, 500);
+                    
+                    // Показываем сообщение в зависимости от типа кнопки
+                    let message = "Кнопка нажата!";
+                    
+                    if (this.classList.contains('btn-success')) {
+                        message = "Успешное действие выполнено!";
+                    } else if (this.classList.contains('btn-warning')) {
+                        message = "Предупреждение: действие требует внимания!";
+                    } else if (this.classList.contains('btn-danger')) {
+                        message = "Опасное действие! Будьте осторожны!";
+                    } else if (this.classList.contains('btn-outline')) {
+                        message = "Контурная кнопка активирована!";
+                    }
+                    
+                    // В реальном проекте здесь была бы настоящая функциональность
+                    console.log(message);
+                    
+                    // Временно меняем текст кнопки для обратной связи
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-check"></i> Нажато!';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                    }, 1000);
+                });
+            });
+            
+            // Добавляем стиль для анимации пульсации
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes pulse {
+                    to {
+                        transform: translate(var(--x), var(--y)) scale(1);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+  </html>
